@@ -587,6 +587,8 @@ function startPlayback(onComplete) {
   cancelAnimationFrame(state.rafId);
   trailsCtx.clearRect(0, 0, BOX_SIZE, BOX_SIZE);
   state.playing = true;
+  const playBtn = document.getElementById('btn-play');
+  if (playBtn) playBtn.textContent = 'Stop Preview';
   let committed = 0;
   const start = performance.now();
   const totalMs = state.durationSec * 1000;
@@ -595,6 +597,8 @@ function startPlayback(onComplete) {
     bgVideo.currentTime = 0;
     bgVideo.play().catch(() => {});
   }
+
+  renderFrame(0);
 
   const tick = (now) => {
     const tNorm = Math.min(1, (now - start) / totalMs);
@@ -611,6 +615,7 @@ function startPlayback(onComplete) {
       state.rafId = requestAnimationFrame(tick);
     } else {
       state.playing = false;
+      if (playBtn) playBtn.textContent = 'Play Preview';
       if (onComplete) onComplete();
     }
   };
@@ -702,6 +707,12 @@ document.getElementById('chk-header').addEventListener('change', (e) => {
 
 document.getElementById('btn-play').addEventListener('click', () => {
   if (!state.runs.length) return;
+  if (state.playing) {
+    state.playing = false;
+    cancelAnimationFrame(state.rafId);
+    document.getElementById('btn-play').textContent = 'Play Preview';
+    return;
+  }
   document.getElementById('stage-bg').scrollIntoView({ behavior: 'smooth', block: 'center' });
   startPlayback();
 });
