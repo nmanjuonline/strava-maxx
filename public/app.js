@@ -371,27 +371,34 @@ function drawBackground() {
 }
 
 function drawHeader() {
-  if (!state.showHeader) return;
   const x0 = 72, y0 = 96, avSize = 56;
   ctx.save();
-  let xText = x0;
-  if (state.avatarImg) {
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(x0 + avSize / 2, y0 + avSize / 2, avSize / 2, 0, Math.PI * 2);
-    ctx.clip();
-    ctx.drawImage(state.avatarImg, x0, y0, avSize, avSize);
-    ctx.restore();
-    xText = x0 + avSize + 18;
-  }
-  ctx.font = '700 30px "Space Grotesk", sans-serif';
   ctx.textBaseline = 'middle';
   ctx.shadowColor = 'rgba(0,0,0,0.65)';
   ctx.shadowBlur = 0;
   ctx.shadowOffsetX = 2;
   ctx.shadowOffsetY = 3;
-  ctx.fillStyle = '#ffffff';
-  ctx.fillText(state.athlete.name, xText, y0 + avSize / 2);
+
+  if (state.showHeader) {
+    let xText = x0;
+    if (state.avatarImg) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(x0 + avSize / 2, y0 + avSize / 2, avSize / 2, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.drawImage(state.avatarImg, x0, y0, avSize, avSize);
+      ctx.restore();
+      xText = x0 + avSize + 18;
+    }
+    ctx.font = '700 30px "Space Grotesk", sans-serif';
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(state.athlete.name, xText, y0 + avSize / 2);
+  }
+
+  ctx.font = '700 22px "Space Grotesk", sans-serif';
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+  ctx.textAlign = 'right';
+  ctx.fillText('STRAVA MAXX', W - 72, y0 + avSize / 2);
   ctx.restore();
 }
 
