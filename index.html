@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0e10" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Strava Year in Sport</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Space+Grotesk:wght@500;600;700&family=Unbounded:wght@900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="brand-title">YEAR IN SPORT</span>
+        <span id="offline-pill" class="pill-offline hidden" role="status">Offline</span>
+      </div>
+      <div class="auth-actions">
+        <button id="btn-install" class="btn btn-glass hidden" type="button">Install App</button>
+        <button id="btn-connect" class="btn btn-strava" type="button">Connect with Strava</button>
+        <button id="btn-disconnect" class="btn btn-glass hidden" type="button">Disconnect</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="shell">
+    <section class="workspace" aria-label="Animation studio">
+      <div class="stage-column">
+        <div class="stage-bg" id="stage-bg">
+          <canvas id="canvas" width="1080" height="1920" aria-label="Strava Year in Sport animated preview"></canvas>
+          <div id="stage-loader" class="stage-loader hidden" role="status" aria-live="polite">
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="stage-loader-text">Loading Strava runs…</span>
+          </div>
+        </div>
+        <div id="summary-strip" class="summary-strip tabular-num" aria-live="polite">
+          <span>No runs loaded</span>
+        </div>
+        <video id="bg-video" class="bg-video-hidden" playsinline muted loop crossorigin="anonymous"></video>
+      </div>
+
+      <aside class="controls" aria-label="Studio controls">
+        <div id="status-banner" class="status-card" role="status" aria-live="polite">
+          Connect your Strava account to load your runs, or try Demo mode.
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Timeline</h2>
+
+          <div class="control-group">
+            <span class="group-label" id="lbl-year">Year</span>
+            <div class="seg-group" role="radiogroup" aria-labelledby="lbl-year" id="seg-year">
+              <button class="seg-btn" type="button" role="radio" aria-checked="true" data-val="2026">2026</button>
+              <button class="seg-btn" type="button" role="radio" aria-checked="false" data-val="2025">2025</button>
+              <button class="seg-btn" type="button" role="radio" aria-checked="false" data-val="2024">2024</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Backdrop &amp; Overlay</h2>
+
+          <div class="control-group">
+            <span class="group-label" id="lbl-bg">Background</span>
+            <div class="seg-group seg-4" role="radiogroup" aria-labelledby="lbl-bg" id="seg-bg">
+              <button class="seg-btn" type="button" role="radio" aria-checked="true" data-val="image">Image</button>
+              <button class="seg-btn" type="button" role="radio" aria-checked="false" data-val="video">Video</button>
+              <button class="seg-btn" type="button" role="radio" aria-checked="false" data-val="dark">Dark</button>
+              <button class="seg-btn" type="button" role="radio" aria-checked="false" data-val="transparent">Alpha</button>
+            </div>
+          </div>
+
+          <label id="media-upload-row" class="field">
+            <span id="lbl-media" class="group-label">Image File</span>
+            <input id="inp-media" class="file-input" type="file" accept="image/*" />
+          </label>
+
+          <label id="brightness-row" class="field">
+            <span class="group-label">Background Brightness <strong id="lbl-bright" class="tabular-num">56%</strong></span>
+            <input id="rng-bright" class="slider" type="range" min="30" max="100" value="56" />
+          </label>
+
+          <label class="switch-row">
+            <span class="switch-label">Dark Gradient Scrim</span>
+            <input id="chk-scrim" class="switch-input" type="checkbox" checked />
+            <span class="switch-track" aria-hidden="true"></span>
+          </label>
+
+          <label class="switch-row">
+            <span class="switch-label">Show Athlete Header</span>
+            <input id="chk-header" class="switch-input" type="checkbox" checked />
+            <span class="switch-track" aria-hidden="true"></span>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="btn-play" class="btn btn-primary" type="button" disabled>Play Preview</button>
+          <button id="btn-export" class="btn btn-accent" type="button" disabled>Export Video (.mp4)</button>
+          <button id="btn-demo" class="btn btn-glass" type="button">Demo Runs</button>
+        </div>
+        <p id="export-note" class="note tabular-num" role="status" aria-live="polite"></p>
+        <a id="export-download" class="btn btn-accent hidden" download>Download Exported Video</a>
+      </aside>
+    </section>
+  </main>
+
+  <script src="/webm-muxer.js"></script>
+  <script src="/mp4-muxer.js"></script>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
