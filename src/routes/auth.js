@@ -1,7 +1,41 @@
 import { CONFIG, getStravaConfig } from '../config.js';
-import { jsonResponse } from '../router.js';
+import { jsonResponse, withSecurityHeaders } from '../router.js';
+
+const AVATAR_HOST_RE = /(^|\.)(cloudfront\.net|strava\.com)$/i;
 
 export function registerAuthRoutes(router) {
+  router.on('GET', '/api/avatar', async (request) => {
+    const reqUrl = new URL(request.url);
+    const target = reqUrl.searchParams.get('url') || '';
+    let parsed;
+    try {
+      parsed = new URL(target);
+    } catch {
+      return jsonResponse({ error: 'Invalid avatar URL.' }, 400);
+    }
+    if (parsed.protocol !== 'https:' || !AVATAR_HOST_RE.test(parsed.hostname)) {
+      return jsonResponse({ error: 'Avatar host not allowed.' }, 403);
+    }
+    try {
+      const upstream = await fetch(parsed.toString(), { redirect: 'follow' });
+      const ct = upstream.headers.get('content-type') || '';
+      if (!upstream.ok || !ct.startsWith('image/')) {
+        return jsonResponse({ error: 'Avatar unavailable.' }, 502);
+      }
+      return withSecurityHeaders(
+        new Response(upstream.body, {
+          status: 200,
+          headers: {
+            'Content-Type': ct,
+            'Cache-Control': 'public, max-age=86400',
+          },
+        })
+      );
+    } catch {
+      return jsonResponse({ error: 'Avatar fetch failed.' }, 502);
+    }
+  });
+
   router.on('GET', '/api/config', async (_request, env) => {
     const { clientId } = getStravaConfig(env);
     return jsonResponse({ clientId });

@@ -277,9 +277,11 @@ function loadAvatarImage(url) {
   state.avatarImg = null;
   if (!url || !url.startsWith('https://')) return;
   const img = new Image();
-  img.crossOrigin = 'anonymous';
-  img.onload = () => { state.avatarImg = img; if (!state.playing) renderStaticEnd(); };
-  img.src = url;
+  img.onload = () => {
+    state.avatarImg = img;
+    if (!state.playing) renderStaticEnd();
+  };
+  img.src = `/api/avatar?url=${encodeURIComponent(url)}`;
 }
 
 function updateSummaryStrip() {
@@ -369,43 +371,27 @@ function drawBackground() {
 }
 
 function drawHeader() {
+  if (!state.showHeader) return;
   const x0 = 72, y0 = 96, avSize = 56;
   ctx.save();
-  if (state.showHeader) {
-    let xText = x0;
-    if (state.avatarImg) {
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(x0 + avSize / 2, y0 + avSize / 2, avSize / 2, 0, Math.PI * 2);
-      ctx.clip();
-      ctx.drawImage(state.avatarImg, x0, y0, avSize, avSize);
-      ctx.restore();
-      xText = x0 + avSize + 18;
-    }
-    ctx.font = '700 30px "Space Grotesk", sans-serif';
-    ctx.textBaseline = 'middle';
-    ctx.shadowColor = 'rgba(0,0,0,0.65)';
-    ctx.shadowBlur = 6;
-    ctx.shadowOffsetY = 3;
-    ctx.fillStyle = '#ffffff';
-    ctx.fillText(state.athlete.name, xText, y0 + avSize / 2);
+  let xText = x0;
+  if (state.avatarImg) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(x0 + avSize / 2, y0 + avSize / 2, avSize / 2, 0, Math.PI * 2);
+    ctx.clip();
+    ctx.drawImage(state.avatarImg, x0, y0, avSize, avSize);
+    ctx.restore();
+    xText = x0 + avSize + 18;
   }
-
-  const pill = 'STRAVA MAXX';
-  ctx.font = '700 22px "Space Grotesk", sans-serif';
+  ctx.font = '700 30px "Space Grotesk", sans-serif';
   ctx.textBaseline = 'middle';
-  const pw = ctx.measureText(pill).width + 44;
-  const ph = 48;
-  const px0 = W - 72 - pw;
-  const py0 = y0 + (avSize - ph) / 2;
-  ctx.shadowColor = 'transparent';
-  ctx.fillStyle = NEON;
-  ctx.beginPath();
-  ctx.roundRect(px0, py0, pw, ph, ph / 2);
-  ctx.fill();
-  ctx.fillStyle = '#12160a';
-  ctx.textAlign = 'center';
-  ctx.fillText(pill, px0 + pw / 2, py0 + ph / 2 + 1);
+  ctx.shadowColor = 'rgba(0,0,0,0.65)';
+  ctx.shadowBlur = 0;
+  ctx.shadowOffsetX = 2;
+  ctx.shadowOffsetY = 3;
+  ctx.fillStyle = '#ffffff';
+  ctx.fillText(state.athlete.name, xText, y0 + avSize / 2);
   ctx.restore();
 }
 
