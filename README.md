@@ -13,8 +13,7 @@ Installable Progressive Web App that connects to Strava via OAuth (compatible wi
    node server.js
    ```
    Open `http://localhost:3000`.
-3. To bypass Strava OAuth limits, users can upload a **Strava bulk export (`.zip` / `activities.csv`)** or individual **`.gpx` / `.tcx` (`.gz`)** files directly under **Upload Runs (No Login)** — parsed 100% locally in the browser.
-4. To test the animation immediately without Strava OAuth or files, click **Demo Runs**.
+3. To test the animation immediately without Strava OAuth, click **Demo Runs**.
 
 ## Deploying to Share
 
@@ -27,5 +26,5 @@ Before submitting for athlete capacity beyond 10 via **https://developers.strava
 - Download official unmodified assets from **https://developers.strava.com/guidelines/**:
   - Replace the `#btn-connect` inner content in `index.html` / `public/index.html` with the official **Connect with Strava** button (`48px @1x`, `96px @2x`).
   - Add the official **Powered by Strava** logo to the app footer and exported media if using Strava logo attribution.
-- Keep `public/` synced with the root static files (`index.html`, `privacy.html`, `app.js`, `import.js`, `styles.css`, `sw.js`, `manifest.webmanifest`).
+- Keep `public/` synced with the root static files (`index.html`, `privacy.html`, `app.js`, `styles.css`, `sw.js`, `manifest.webmanifest`).
 - Verify your live app serves `/privacy.html` and shows the **View on Strava** link when Strava data is loaded.

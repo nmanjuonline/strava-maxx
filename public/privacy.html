@@ -53,7 +53,6 @@
       <h2>Zero server storage &amp; immediate deauthorization</h2>
       <ul>
         <li><strong>No database or long-term storage:</strong> Activity data and OAuth tokens are never stored on our servers, logged, or cached beyond the active browser session.</li>
-        <li><strong>Local file uploads:</strong> If you upload a Strava export (<code>.zip</code> / <code>activities.csv</code>) or <code>.gpx</code> / <code>.tcx</code> files instead of using OAuth, those files are parsed entirely inside your browser and are never transmitted to any server.</li>
         <li><strong>Client-side rendering:</strong> All video processing and export run locally inside your browser.</li>
         <li><strong>Automatic disconnect:</strong> Immediately after your one-time fetch completes (or errors), Route Wrap calls Strava’s deauthorization endpoint (<code>POST /oauth/deauthorize</code>) to revoke your OAuth token and clear it from <code>sessionStorage</code>.</li>
         <li><strong>Own data only:</strong> Your activity data is shown only to you while you use the app.</li>
