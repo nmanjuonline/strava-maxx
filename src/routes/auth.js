@@ -110,12 +110,12 @@ export function registerAuthRoutes(router) {
       return jsonResponse({ error: 'Invalid token.' }, 400);
     }
     try {
-      await fetch('https://www.strava.com/oauth/deauthorize', {
+      const deauthRes = await fetch('https://www.strava.com/oauth/deauthorize', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: new URLSearchParams({ access_token: token }),
       });
-      return jsonResponse({ ok: true });
+      return jsonResponse({ ok: deauthRes.ok }, deauthRes.ok ? 200 : 502);
     } catch {
       return jsonResponse({ ok: false }, 502);
     }

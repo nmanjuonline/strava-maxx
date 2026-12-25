@@ -66,5 +66,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`Strava Year in Sport PWA running at http://localhost:${PORT}`);
+  console.log(`Route Wrap PWA running at http://localhost:${PORT}`);
 });

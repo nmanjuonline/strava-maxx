@@ -1,7 +1,7 @@
 {
-  "name": "Strava Year in Sport",
-  "short_name": "Year in Sport",
-  "description": "Turn your Strava runs into an animated Year in Sport route overlay.",
+  "name": "Route Wrap — Annual Run Recap",
+  "short_name": "Route Wrap",
+  "description": "Turn your own running activities into an animated annual route recap video, compatible with Strava.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0d1112",

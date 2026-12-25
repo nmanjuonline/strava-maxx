@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0e10" />
+  <title>Privacy &amp; Data Notice — Route Wrap</title>
+  <link rel="icon" href="/icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <a class="brand brand-link" href="/">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="brand-title">ROUTE WRAP</span>
+      </a>
+      <a class="btn btn-glass" href="/">Back to App</a>
+    </div>
+  </header>
+
+  <main class="shell privacy-shell">
+    <article class="card privacy-card">
+      <h1>Privacy &amp; Data Notice</h1>
+      <p class="privacy-meta">Last updated: December 25, 2026</p>
+
+      <h2>What Route Wrap does</h2>
+      <p>
+        Route Wrap is an independent, client-side web app compatible with Strava.
+        It lets an individual runner visualize their own running activities (<code>Run</code>,
+        <code>TrailRun</code>, <code>VirtualRun</code>) for 2024–2026 and export an animated
+        recap video directly in their browser. Route Wrap is not developed, sponsored,
+        or endorsed by Strava, Inc.
+      </p>
+
+      <h2>Data accessed from Strava</h2>
+      <p>
+        When you choose to connect with Strava, Route Wrap performs a single one-time read
+        using the OAuth scopes you approve (<code>read,activity:read_all</code>):
+      </p>
+      <ul>
+        <li>Your profile name, athlete ID (for the <span class="strava-link-inline">View on Strava</span> link), and avatar image.</li>
+        <li>Your running activity summary polylines, distances, moving times, and elevation gains for 2024–2026.</li>
+      </ul>
+      <p>
+        <code>activity:read_all</code> is requested solely so runners can include their own
+        private runs in their personal recap.
+      </p>
+
+      <h2>Zero server storage &amp; immediate deauthorization</h2>
+      <ul>
+        <li><strong>No database or long-term storage:</strong> Activity data and OAuth tokens are never stored on our servers, logged, or cached beyond the active browser session.</li>
+        <li><strong>Client-side rendering:</strong> All video processing and export run locally inside your browser.</li>
+        <li><strong>Automatic disconnect:</strong> Immediately after your one-time fetch completes (or errors), Route Wrap calls Strava’s deauthorization endpoint (<code>POST /oauth/deauthorize</code>) to revoke your OAuth token and clear it from <code>sessionStorage</code>.</li>
+        <li><strong>Own data only:</strong> Your activity data is shown only to you while you use the app.</li>
+        <li><strong>No AI, ads, or third-party sharing:</strong> Strava data is never sent to AI models, analytics services, or third parties.</li>
+      </ul>
+
+      <h2>Revoking access manually</h2>
+      <p>
+        You can revoke Route Wrap’s access at any time from your Strava account under
+        <a class="strava-link" href="https://www.strava.com/settings/apps" target="_blank" rel="noopener noreferrer">Strava Settings → My Apps</a>.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        For privacy questions or data inquiries, contact the app maintainer via the repository or channel where you accessed Route Wrap.
+      </p>
+    </article>
+  </main>
+</body>
+</html>

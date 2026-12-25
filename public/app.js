@@ -21,6 +21,8 @@ const exportDownload = document.getElementById('export-download');
 const stageLoader = document.getElementById('stage-loader');
 const stageLoaderText = document.getElementById('stage-loader-text');
 const offlinePill = document.getElementById('offline-pill');
+const stravaProfileRow = document.getElementById('strava-profile-row');
+const stravaProfileLink = document.getElementById('strava-profile-link');
 
 function setLoading(msg) {
   if (msg) {
@@ -38,7 +40,7 @@ trailsCanvas.height = BOX_SIZE;
 const trailsCtx = trailsCanvas.getContext('2d');
 
 const state = {
-  athlete: { name: 'Runner', avatar: null },
+  athlete: { id: null, name: 'Runner', avatar: null },
   avatarImg: null,
   runs: [],
   stravaRunsByYear: null,
@@ -216,28 +218,44 @@ async function deauthorizeStrava(token) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ access_token: token }),
+      keepalive: true,
     });
   } catch {}
 }
 
+function updateStravaProfileLink() {
+  if (!stravaProfileRow || !stravaProfileLink) return;
+  const id = state.athlete?.id;
+  if (id && state.stravaRunsByYear) {
+    stravaProfileLink.href = `https://www.strava.com/athletes/${encodeURIComponent(id)}`;
+    stravaProfileRow.classList.remove('hidden');
+  } else {
+    stravaProfileRow.classList.add('hidden');
+  }
+}
+
 document.getElementById('btn-disconnect').addEventListener('click', () => {
   deauthorizeStrava(state.token);
+  state.athlete = { id: null, name: 'Runner', avatar: null };
   state.runs = [];
   state.stravaRunsByYear = null;
+  updateStravaProfileLink();
   updateSummaryStrip();
   statusEl.textContent = 'Disconnected. Connect with Strava or load Demo runs.';
   renderFrame(0);
 });
 
 async function loadStravaRuns() {
-  setLoading('Fetching your Strava runs…');
+  const token = state.token;
+  setLoading('Fetching your runs from Strava…');
   try {
-    const headers = { Authorization: `Bearer ${state.token}` };
+    const headers = { Authorization: `Bearer ${token}` };
     const athlete = await fetch('https://www.strava.com/api/v3/athlete', { headers }).then((r) => {
-      if (!r.ok) throw new Error('Session expired — please reconnect Strava.');
+      if (!r.ok) throw new Error('Session expired — please reconnect with Strava.');
       return r.json();
     });
     state.athlete = {
+      id: athlete.id || null,
       name: `${athlete.firstname || ''} ${athlete.lastname || ''}`.trim() || athlete.username || 'Runner',
       avatar: athlete.profile || athlete.profile_medium || null,
     };
@@ -249,11 +267,14 @@ async function loadStravaRuns() {
     let page = 1;
     const all = [];
     while (true) {
-      setLoading(`Loading Strava activities… (Page ${page}, ${all.length} fetched)`);
+      setLoading(`Loading activities… (Page ${page}, ${all.length} fetched)`);
       const batch = await fetch(
         `https://www.strava.com/api/v3/athlete/activities?after=${after}&before=${before}&per_page=200&page=${page}`,
         { headers }
-      ).then((r) => r.json());
+      ).then((r) => {
+        if (!r.ok) throw new Error(`Could not load activities (HTTP ${r.status}).`);
+        return r.json();
+      });
       if (!Array.isArray(batch) || batch.length === 0) break;
       all.push(...batch);
       if (batch.length < 200) break;
@@ -279,20 +300,16 @@ async function loadStravaRuns() {
       });
 
     state.stravaRunsByYear = byYear;
+    updateStravaProfileLink();
     const runs = byYear[state.year] || [];
     setLoading('');
-    applyRuns(runs, `Loaded ${runs.length} Strava runs for ${state.year} (${state.athlete.name}).`);
-
-    // Auto-deauthorize immediately so this athlete doesn't occupy a Strava API slot
-    await deauthorizeStrava(state.token);
+    applyRuns(runs, `Loaded ${runs.length} runs for ${state.year} (${state.athlete.name}).`);
   } catch (err) {
     setLoading('');
     statusEl.textContent = err.message;
-    if (err.message.includes('expired')) {
-      sessionStorage.removeItem('strava_token');
-      state.token = '';
-      updateAuthUI();
-    }
+  } finally {
+    // Always auto-deauthorize immediately so this athlete doesn't occupy a Strava API slot
+    await deauthorizeStrava(token);
   }
 }
 
@@ -330,9 +347,10 @@ function applyRuns(runs, msg) {
 
 // --- Demo Generator ---
 document.getElementById('btn-demo').addEventListener('click', () => {
-  state.athlete = { name: 'Demo Runner', avatar: null };
+  state.athlete = { id: null, name: 'Demo Runner', avatar: null };
   state.avatarImg = null;
   state.stravaRunsByYear = null;
+  updateStravaProfileLink();
   const runs = Array.from({ length: 120 }, (_, i) => {
     const pts = [];
     const loops = 1 + (i % 3);
@@ -422,7 +440,7 @@ function drawHeader() {
   ctx.font = '700 22px "Space Grotesk", sans-serif';
   ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
   ctx.textAlign = 'right';
-  ctx.fillText('STRAVA MAXX', W - 72, y0 + avSize / 2);
+  ctx.fillText('ROUTE WRAP', W - 72, y0 + avSize / 2);
   ctx.restore();
 }
 
@@ -495,7 +513,7 @@ function drawStats(count, distKm, timeSec, elevM) {
 
   ctx.font = '800 26px "Montserrat", sans-serif';
   ctx.fillStyle = NEON;
-  ctx.fillText('YEAR IN SPORT', xL, yK);
+  ctx.fillText('ANNUAL RUN RECAP', xL, yK);
 
   ctx.font = '900 142px "Unbounded", sans-serif';
   ctx.fillStyle = '#ffffff';
@@ -676,7 +694,7 @@ bindSegmented('seg-year', (val) => {
   state.year = Number(val);
   if (state.stravaRunsByYear) {
     const runs = state.stravaRunsByYear[state.year] || [];
-    applyRuns(runs, `Loaded ${runs.length} Strava runs for ${state.year} (${state.athlete.name}).`);
+    applyRuns(runs, `Loaded ${runs.length} runs for ${state.year} (${state.athlete.name}).`);
   } else if (state.token) {
     loadStravaRuns();
   } else if (state.runs.length) {
@@ -896,7 +914,7 @@ async function exportWithWebCodecs(exportBtn) {
   muxer.finalize();
 
   const blob = new Blob([target.buffer], { type: mimeType });
-  const filename = `strava-${state.year}-year-in-sport.${ext}`;
+  const filename = `route-wrap-${state.year}-recap.${ext}`;
   const url = URL.createObjectURL(blob);
   exportDownload.href = url;
   exportDownload.download = filename;
@@ -977,7 +995,7 @@ document.getElementById('btn-export').addEventListener('click', async () => {
       return;
     }
     const ext = (rec.mimeType || '').includes('mp4') ? 'mp4' : 'webm';
-    const filename = `strava-${state.year}-year-in-sport.${ext}`;
+    const filename = `route-wrap-${state.year}-recap.${ext}`;
     const url = URL.createObjectURL(blob);
     exportDownload.href = url;
     exportDownload.download = filename;

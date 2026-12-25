@@ -1,5 +1,5 @@
-const CACHE = 'yis-pwa-v15';
-const SHELL = ['/', '/index.html', '/styles.css', '/app.js', '/webm-muxer.js', '/mp4-muxer.js', '/manifest.webmanifest', '/icons/icon-192.png'];
+const CACHE = 'rw-pwa-v16';
+const SHELL = ['/', '/index.html', '/privacy.html', '/styles.css', '/app.js', '/webm-muxer.js', '/mp4-muxer.js', '/manifest.webmanifest', '/icons/icon-192.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)));

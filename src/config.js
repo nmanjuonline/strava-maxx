@@ -1,5 +1,5 @@
 export const CONFIG = {
-  APP_NAME: 'Strava Year in Sport',
+  APP_NAME: 'Route Wrap',
   STRAVA: {
     TOKEN_URL: 'https://www.strava.com/oauth/token',
     CODE_RE: /^[a-zA-Z0-9_-]{8,128}$/,

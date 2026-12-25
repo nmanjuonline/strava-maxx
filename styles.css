@@ -7,7 +7,7 @@
   --text: #f5f7f8;
   --muted: #b0bcc3;
   --neon: #d4ff26;
-  --strava: #fc4c02;
+  --strava: #fc5200;
 }
 
 * { box-sizing: border-box; }
@@ -440,3 +440,84 @@ body {
     border-color: rgba(255, 255, 255, 0.55);
   }
 }
+
+.strava-profile-row {
+  text-align: center;
+  margin-top: 6px;
+}
+
+.strava-link,
+.strava-link-inline {
+  color: var(--strava);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.strava-link:hover {
+  opacity: 0.88;
+}
+
+.compliance-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.compliance-footer a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  width: fit-content;
+}
+
+.brand-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.privacy-shell {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.privacy-card h1 {
+  margin: 0 0 4px;
+  font-size: 1.6rem;
+}
+
+.privacy-card h2 {
+  margin: 22px 0 8px;
+  font-size: 1.05rem;
+  color: var(--neon);
+}
+
+.privacy-card p,
+.privacy-card li {
+  color: var(--text);
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+.privacy-card ul {
+  padding-left: 20px;
+  margin: 8px 0;
+}
+
+.privacy-card code {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 0.85em;
+}
+
+.privacy-meta {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-top: 0;
+}
+
