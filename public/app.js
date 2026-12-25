@@ -1,3 +1,5 @@
+import { importRunFiles } from './import.js';
+
 const W = 1080;
 const H = 1920;
 const FPS = 60;
@@ -367,6 +369,70 @@ document.getElementById('btn-demo').addEventListener('click', () => {
   });
   applyRuns(runs, `Loaded ${runs.length} demo runs for ${state.year}.`);
 });
+
+// --- Local File Import (Strava Export .zip / .csv / GPX / TCX) ---
+const inpAthleteName = document.getElementById('inp-athlete-name');
+const inpRuns = document.getElementById('inp-runs');
+
+if (inpAthleteName) {
+  inpAthleteName.addEventListener('input', () => {
+    const val = inpAthleteName.value.trim();
+    state.athlete.name = val || (state.athlete.id ? state.athlete.name : 'Runner');
+    if (!state.playing) renderStaticEnd();
+  });
+}
+
+if (inpRuns) {
+  inpRuns.addEventListener('change', async (e) => {
+    const files = e.target.files;
+    if (!files || !files.length) return;
+    setLoading('Parsing uploaded run files…');
+    try {
+      const { byYear, total, fitSkipped } = await importRunFiles(files, {
+        fallbackYear: state.year,
+        normalizeRadial,
+        splitSegments,
+        onProgress: (msg) => setLoading(msg),
+      });
+      setLoading('');
+      if (total === 0) {
+        statusEl.textContent = fitSkipped
+          ? `No GPX/TCX/CSV run tracks found (${fitSkipped} .fit file(s) skipped — include activities.csv or GPX files).`
+          : 'No running activities found for 2024–2026 in the selected file(s).';
+        return;
+      }
+
+      const typedName = inpAthleteName?.value.trim();
+      state.athlete = { id: null, name: typedName || 'Runner', avatar: null };
+      state.avatarImg = null;
+      state.stravaRunsByYear = byYear;
+      updateStravaProfileLink();
+
+      // Switch to the newest year with runs if current year is empty
+      if (!byYear[state.year]?.length) {
+        const bestYear = [2026, 2025, 2024].find((yr) => byYear[yr]?.length > 0);
+        if (bestYear) {
+          state.year = bestYear;
+          const seg = document.getElementById('seg-year');
+          if (seg) {
+            seg.querySelectorAll('[role="radio"]').forEach((b) => {
+              b.setAttribute('aria-checked', String(Number(b.dataset.val) === bestYear));
+            });
+          }
+        }
+      }
+
+      const runs = byYear[state.year] || [];
+      const fitNote = fitSkipped > 0 ? ` (${fitSkipped} .fit file(s) without GPX/TCX skipped.)` : '';
+      applyRuns(runs, `Loaded ${runs.length} uploaded runs for ${state.year} (${total} total across 2024–2026).${fitNote}`);
+    } catch (err) {
+      setLoading('');
+      statusEl.textContent = `Upload error: ${err.message}`;
+    } finally {
+      inpRuns.value = '';
+    }
+  });
+}
 
 // --- Canvas Rendering ---
 function fmtTime(sec) {

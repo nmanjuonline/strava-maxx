@@ -55,7 +55,25 @@
 
       <aside class="controls" aria-label="Studio controls">
         <div id="status-banner" class="status-card" role="status" aria-live="polite">
-          Connect your Strava account to load your runs, or try Demo mode.
+          Connect your Strava account, upload a GPX / Strava export, or try Demo mode.
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Upload Runs (No Login)</h2>
+
+          <label class="field">
+            <span class="group-label">Display Name</span>
+            <input id="inp-athlete-name" class="text-input" type="text" placeholder="Your name (optional)" maxlength="48" autocomplete="name" />
+          </label>
+
+          <label class="field">
+            <span class="group-label">Strava Export (.zip / .csv) or GPX / TCX</span>
+            <input id="inp-runs" class="file-input" type="file" accept=".zip,.gpx,.tcx,.csv,.gz" multiple />
+          </label>
+          <p class="upload-hint">
+            Runs entirely in your browser — nothing is uploaded. Export your archive at
+            <a class="strava-link" href="https://www.strava.com/athlete/delete_your_account" target="_blank" rel="noopener noreferrer">Strava Account Export</a>.
+          </p>
         </div>
 
         <div class="card">
