@@ -21,10 +21,9 @@ Deploy via Cloudflare Workers (`wrangler.jsonc`, serving `./public`) or host `se
 
 ## Strava App Review Checklist
 
-Before submitting for athlete capacity beyond 10 via **https://developers.strava.com/docs/rate-limits/**:
-
-- Download official unmodified assets from **https://developers.strava.com/guidelines/**:
-  - Replace the `#btn-connect` inner content in `index.html` / `public/index.html` with the official **Connect with Strava** button (`48px @1x`, `96px @2x`).
-  - Add the official **Powered by Strava** logo to the app footer and exported media if using Strava logo attribution.
-- Keep `public/` synced with the root static files (`index.html`, `privacy.html`, `app.js`, `styles.css`, `sw.js`, `manifest.webmanifest`).
+- Official unmodified assets from **https://developers.strava.com/guidelines/** are bundled under `icons/` and `public/icons/`:
+  - `btn_strava_connect_with_orange_x2.png` (`474×96`, rendered at `48px` height @1x)
+  - `api_logo_pwrdBy_strava_horiz_orange.png` (`365×37`, rendered in the footer and exported video)
+- Keep `public/` synced with the root static files (`index.html`, `privacy.html`, `app.js`, `styles.css`, `sw.js`, `manifest.webmanifest`, `icons/`).
 - Verify your live app serves `/privacy.html` and shows the **View on Strava** link when Strava data is loaded.
+- Submit via the Developer Program form at **https://developers.strava.com/docs/rate-limits/**.

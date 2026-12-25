@@ -1,5 +1,17 @@
-const CACHE = 'rw-pwa-v16';
-const SHELL = ['/', '/index.html', '/privacy.html', '/styles.css', '/app.js', '/webm-muxer.js', '/mp4-muxer.js', '/manifest.webmanifest', '/icons/icon-192.png'];
+const CACHE = 'rw-pwa-v18';
+const SHELL = [
+  '/',
+  '/index.html',
+  '/privacy.html',
+  '/styles.css',
+  '/app.js',
+  '/webm-muxer.js',
+  '/mp4-muxer.js',
+  '/manifest.webmanifest',
+  '/icons/icon-192.png',
+  '/icons/btn_strava_connect_with_orange_x2.png',
+  '/icons/api_logo_pwrdBy_strava_horiz_orange.png',
+];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)));

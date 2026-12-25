@@ -42,6 +42,7 @@ const trailsCtx = trailsCanvas.getContext('2d');
 const state = {
   athlete: { id: null, name: 'Runner', avatar: null },
   avatarImg: null,
+  poweredByImg: null,
   runs: [],
   stravaRunsByYear: null,
   year: 2026,
@@ -59,6 +60,13 @@ const state = {
   clientId: '',
   deferredPrompt: null,
 };
+
+const poweredByLogo = new Image();
+poweredByLogo.onload = () => {
+  state.poweredByImg = poweredByLogo;
+  if (!state.playing) renderStaticEnd();
+};
+poweredByLogo.src = '/icons/api_logo_pwrdBy_strava_horiz_orange.png';
 
 // --- PWA Install, Offline & Service Worker ---
 if ('serviceWorker' in navigator) {
@@ -567,6 +575,24 @@ function drawStats(count, distKm, timeSec, elevM) {
     ctx.font = '800 44px "Montserrat", sans-serif';
     ctx.fillStyle = color;
     ctx.fillText(val, cx, yVal);
+  }
+
+  if (state.poweredByImg) {
+    const logoW = 260;
+    const logoH = Math.round((logoW * state.poweredByImg.naturalHeight) / state.poweredByImg.naturalWidth);
+    const padX = 16;
+    const padY = 10;
+    const bw = logoW + padX * 2;
+    const bh = logoH + padY * 2;
+    const bx = xR - bw;
+    const by = 1780;
+    ctx.shadowColor = 'transparent';
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(bx, by, bw, bh, 10);
+    else ctx.rect(bx, by, bw, bh);
+    ctx.fill();
+    ctx.drawImage(state.poweredByImg, bx + padX, by + padY, logoW, logoH);
   }
   ctx.restore();
 }

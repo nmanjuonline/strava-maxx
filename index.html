@@ -27,8 +27,9 @@
       </div>
       <div class="auth-actions">
         <button id="btn-install" class="btn btn-glass hidden" type="button">Install App</button>
-        <!-- Replace button inner content with official "Connect with Strava" SVG/PNG from https://developers.strava.com/guidelines/ before review submission -->
-        <button id="btn-connect" class="btn btn-strava" type="button">Connect with Strava</button>
+        <button id="btn-connect" class="btn-strava-img" type="button" aria-label="Connect with Strava">
+          <img src="/icons/btn_strava_connect_with_orange_x2.png" alt="Connect with Strava" width="237" height="48" />
+        </button>
         <button id="btn-disconnect" class="btn btn-glass hidden" type="button">Disconnect</button>
       </div>
     </div>
@@ -116,6 +117,9 @@
         <a id="export-download" class="btn btn-accent hidden" download>Download Exported Video</a>
 
         <footer class="compliance-footer">
+          <span class="powered-by-badge">
+            <img src="/icons/api_logo_pwrdBy_strava_horiz_orange.png" alt="Powered by Strava" width="183" height="19" />
+          </span>
           <span>Compatible with Strava · Not affiliated with Strava, Inc.</span>
           <a href="/privacy.html">Privacy &amp; Data Notice</a>
         </footer>
