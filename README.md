@@ -23,7 +23,7 @@ Deploy via Cloudflare Workers (`wrangler.jsonc`, serving `./public`) or host `se
 
 - Official unmodified assets from **https://developers.strava.com/guidelines/** are bundled under `icons/` and `public/icons/`:
   - `btn_strava_connect_with_orange_x2.png` (`474×96`, rendered at `48px` height @1x)
-  - `api_logo_pwrdBy_strava_stack_orange.png` (`176×60`, rendered in the footer and exported video)
+  - `api_logo_pwrdBy_strava_horiz_white.png` (`365×37`, rendered without a box in the app footer and privacy notice — excluded from video export)
 - Keep `public/` synced with the root static files (`index.html`, `privacy.html`, `app.js`, `styles.css`, `sw.js`, `manifest.webmanifest`, `icons/`).
 - Verify your live app serves `/privacy.html` and shows the **View on Strava** link when Strava data is loaded.
 - Submit via the Developer Program form at **https://developers.strava.com/docs/rate-limits/**.

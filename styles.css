@@ -495,14 +495,11 @@ body {
   display: inline-flex;
   align-items: center;
   width: fit-content;
-  background: #ffffff;
-  padding: 8px 12px;
-  border-radius: 8px;
 }
 
 .powered-by-badge img {
   display: block;
-  height: 36px;
+  height: 19px;
   width: auto;
 }
 
