@@ -399,6 +399,7 @@ body {
   font-weight: 700;
   font-size: 0.92rem;
   cursor: pointer;
+  text-decoration: none;
   transition: transform 100ms ease-out, opacity 150ms ease;
 }
 
