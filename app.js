@@ -66,7 +66,7 @@ poweredByLogo.onload = () => {
   state.poweredByImg = poweredByLogo;
   if (!state.playing) renderStaticEnd();
 };
-poweredByLogo.src = '/icons/api_logo_pwrdBy_strava_horiz_orange.png';
+poweredByLogo.src = '/icons/api_logo_pwrdBy_strava_stack_orange.png';
 
 // --- PWA Install, Offline & Service Worker ---
 if ('serviceWorker' in navigator) {
@@ -578,14 +578,14 @@ function drawStats(count, distKm, timeSec, elevM) {
   }
 
   if (state.poweredByImg) {
-    const logoW = 260;
+    const logoW = 160;
     const logoH = Math.round((logoW * state.poweredByImg.naturalHeight) / state.poweredByImg.naturalWidth);
     const padX = 16;
-    const padY = 10;
+    const padY = 12;
     const bw = logoW + padX * 2;
     const bh = logoH + padY * 2;
     const bx = xR - bw;
-    const by = 1780;
+    const by = 1756;
     ctx.shadowColor = 'transparent';
     ctx.fillStyle = '#ffffff';
     ctx.beginPath();

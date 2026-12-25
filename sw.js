@@ -1,4 +1,4 @@
-const CACHE = 'rw-pwa-v18';
+const CACHE = 'rw-pwa-v19';
 const SHELL = [
   '/',
   '/index.html',
@@ -10,7 +10,7 @@ const SHELL = [
   '/manifest.webmanifest',
   '/icons/icon-192.png',
   '/icons/btn_strava_connect_with_orange_x2.png',
-  '/icons/api_logo_pwrdBy_strava_horiz_orange.png',
+  '/icons/api_logo_pwrdBy_strava_stack_orange.png',
 ];
 
 self.addEventListener('install', (e) => {

@@ -496,13 +496,13 @@ body {
   align-items: center;
   width: fit-content;
   background: #ffffff;
-  padding: 6px 10px;
-  border-radius: 6px;
+  padding: 8px 12px;
+  border-radius: 8px;
 }
 
 .powered-by-badge img {
   display: block;
-  height: 19px;
+  height: 36px;
   width: auto;
 }
 
