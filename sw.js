@@ -1,4 +1,4 @@
-const CACHE = 'rw-pwa-v21';
+const CACHE = 'rw-pwa-v20';
 const SHELL = [
   '/',
   '/index.html',

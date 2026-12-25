@@ -1,10 +1,10 @@
 const W = 1080;
 const H = 1920;
 const FPS = 60;
-const ROUTE_CX = 500;
-const ROUTE_CY = 635;
-const ROUTE_RADIUS = 320;
-const BOX_HALF = 360;
+const ROUTE_CX = 540;
+const ROUTE_CY = 770;
+const ROUTE_RADIUS = 385;
+const BOX_HALF = 430;
 const BOX_X0 = ROUTE_CX - BOX_HALF;
 const BOX_Y0 = ROUTE_CY - BOX_HALF;
 const BOX_SIZE = BOX_HALF * 2;
@@ -398,24 +398,22 @@ function drawBackground() {
   }
 
   if (state.showScrim && state.bgMode !== 'transparent') {
-    const topG = ctx.createLinearGradient(0, 0, 0, H * 0.22);
-    topG.addColorStop(0, 'rgba(0,0,0,0.42)');
+    const topG = ctx.createLinearGradient(0, 0, 0, H * 0.18);
+    topG.addColorStop(0, 'rgba(0,0,0,0.35)');
     topG.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = topG;
-    ctx.fillRect(0, 0, W, H * 0.22);
+    ctx.fillRect(0, 0, W, H * 0.18);
 
-    const botG = ctx.createLinearGradient(0, H * 0.44, 0, H);
+    const botG = ctx.createLinearGradient(0, H * 0.55, 0, H);
     botG.addColorStop(0, 'rgba(0,0,0,0)');
-    botG.addColorStop(0.55, 'rgba(0,0,0,0.58)');
-    botG.addColorStop(1, 'rgba(0,0,0,0.72)');
+    botG.addColorStop(1, 'rgba(0,0,0,0.65)');
     ctx.fillStyle = botG;
-    ctx.fillRect(0, H * 0.44, W, H * 0.56);
+    ctx.fillRect(0, H * 0.55, W, H * 0.45);
   }
 }
 
 function drawHeader() {
-  // Keep clear of Instagram Reels top bar (~0-190px) and right action rail (~915-1080px)
-  const x0 = 64, xR = 900, y0 = 216, avSize = 52;
+  const x0 = 72, y0 = 96, avSize = 56;
   ctx.save();
   ctx.textBaseline = 'middle';
   ctx.shadowColor = 'rgba(0,0,0,0.65)';
@@ -432,17 +430,17 @@ function drawHeader() {
       ctx.clip();
       ctx.drawImage(state.avatarImg, x0, y0, avSize, avSize);
       ctx.restore();
-      xText = x0 + avSize + 16;
+      xText = x0 + avSize + 18;
     }
-    ctx.font = '700 28px "Space Grotesk", sans-serif';
+    ctx.font = '700 30px "Space Grotesk", sans-serif';
     ctx.fillStyle = '#ffffff';
-    ctx.fillText(state.athlete.name, xText, y0 + avSize / 2, 560);
+    ctx.fillText(state.athlete.name, xText, y0 + avSize / 2);
   }
 
   ctx.font = '700 22px "Space Grotesk", sans-serif';
   ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
   ctx.textAlign = 'right';
-  ctx.fillText('ROUTE WRAP', xR, y0 + avSize / 2);
+  ctx.fillText('ROUTE WRAP', W - 72, y0 + avSize / 2);
   ctx.restore();
 }
 
@@ -505,9 +503,7 @@ function drawActiveRun(pts, prog) {
 }
 
 function drawStats(count, distKm, timeSec, elevM) {
-  // Positioned inside Instagram Reels safe zone: x=64..900, y bottom <= ~1340px
-  // Clears right action buttons (~915-1080px) and bottom handle/caption/insights (~1400-1920px)
-  const xL = 64, xR = 900, yK = 1040;
+  const xL = 72, xR = W - 72, yK = 1348;
   ctx.save();
   ctx.textBaseline = 'top';
   ctx.shadowColor = 'rgba(0,0,0,0.65)';
@@ -515,62 +511,62 @@ function drawStats(count, distKm, timeSec, elevM) {
   ctx.shadowOffsetY = 3;
   ctx.shadowBlur = 0;
 
-  ctx.font = '800 24px "Montserrat", sans-serif';
+  ctx.font = '800 26px "Montserrat", sans-serif';
   ctx.fillStyle = NEON;
   ctx.fillText('ANNUAL RUN RECAP', xL, yK);
 
-  ctx.font = '900 118px "Unbounded", sans-serif';
+  ctx.font = '900 142px "Unbounded", sans-serif';
   ctx.fillStyle = '#ffffff';
-  ctx.fillText(String(state.year), xL, yK + 32, 540);
+  ctx.fillText(String(state.year), xL, yK + 34);
 
   ctx.shadowColor = 'transparent';
   ctx.strokeStyle = 'rgba(255,255,255,0.26)';
   ctx.lineWidth = 2;
   ctx.beginPath();
-  ctx.moveTo(640, yK + 36);
-  ctx.lineTo(640, yK + 148);
+  ctx.moveTo(762, yK + 38);
+  ctx.lineTo(762, yK + 168);
   ctx.stroke();
 
   ctx.shadowColor = 'rgba(0,0,0,0.7)';
-  ctx.font = '800 64px "Montserrat", sans-serif';
+  ctx.font = '800 72px "Montserrat", sans-serif';
   ctx.fillStyle = NEON;
-  ctx.fillText(String(count), 668, yK + 28, 224);
+  ctx.fillText(String(count), 796, yK + 28);
 
-  ctx.font = '700 20px "Space Grotesk", sans-serif';
+  ctx.font = '700 22px "Space Grotesk", sans-serif';
   ctx.fillStyle = '#ffffff';
-  ctx.fillText('ACTIVITIES', 668, yK + 98);
+  ctx.fillText('ACTIVITIES', 796, yK + 108);
 
-  ctx.font = '500 19px "Space Grotesk", sans-serif';
+  ctx.font = '500 21px "Space Grotesk", sans-serif';
   ctx.fillStyle = 'rgba(220,224,228,0.9)';
-  ctx.fillText('JAN — DEC', 668, yK + 124);
+  ctx.fillText('JAN — DEC', 796, yK + 136);
 
-  const yH = yK + 178;
-  const yLbl = yH + 24;
-  const yVal = yLbl + 30;
+  const yH = yK + 204;
+  const yLbl = yH + 26;
+  const yVal = yLbl + 32;
   ctx.shadowColor = 'transparent';
   ctx.strokeStyle = 'rgba(255,255,255,0.2)';
   ctx.beginPath();
   ctx.moveTo(xL, yH);
   ctx.lineTo(xR, yH);
-  ctx.moveTo(358, yLbl);
-  ctx.lineTo(358, yVal + 48);
-  ctx.moveTo(626, yLbl);
-  ctx.lineTo(626, yVal + 48);
+  ctx.moveTo(412, yLbl);
+  ctx.lineTo(412, yVal + 58);
+  ctx.moveTo(720, yLbl);
+  ctx.lineTo(720, yVal + 58);
   ctx.stroke();
 
   const cols = [
-    [xL, 'TOTAL DISTANCE', `${distKm.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} km`, NEON, 276],
-    [378, 'MOVING TIME', fmtTime(timeSec), '#ffffff', 228],
-    [646, 'ELEVATION GAIN', `${Math.round(elevM).toLocaleString('en-US')} m`, '#ffffff', 250],
+    [xL, 'TOTAL DISTANCE', `${distKm.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} km`, NEON],
+    [438, 'MOVING TIME', fmtTime(timeSec), '#ffffff'],
+    [746, 'ELEVATION GAIN', `${Math.round(elevM).toLocaleString('en-US')} m`, '#ffffff'],
   ];
   ctx.shadowColor = 'rgba(0,0,0,0.7)';
-  for (const [cx, lbl, val, color, maxW] of cols) {
-    ctx.font = '600 18px "Space Grotesk", sans-serif';
+  for (const [cx, lbl, val, color] of cols) {
+    ctx.font = '600 20px "Space Grotesk", sans-serif';
     ctx.fillStyle = 'rgba(220,224,228,0.88)';
-    ctx.fillText(lbl, cx, yLbl, maxW);
-    ctx.font = '800 38px "Montserrat", sans-serif';
+    ctx.fillText(lbl, cx, yLbl);
+    ctx.font = '800 44px "Montserrat", sans-serif';
     ctx.fillStyle = color;
-    ctx.fillText(val, cx, yVal, maxW);
+    ctx.fillText(val, cx, yVal);
   }
   ctx.restore();
 }
