@@ -1,4 +1,4 @@
-const CACHE = 'yis-pwa-v14';
+const CACHE = 'yis-pwa-v15';
 const SHELL = ['/', '/index.html', '/styles.css', '/app.js', '/webm-muxer.js', '/mp4-muxer.js', '/manifest.webmanifest', '/icons/icon-192.png'];
 
 self.addEventListener('install', (e) => {

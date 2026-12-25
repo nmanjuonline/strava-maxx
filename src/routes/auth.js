@@ -89,4 +89,35 @@ export function registerAuthRoutes(router) {
       return jsonResponse({ error: 'Unable to reach Strava.' }, 502);
     }
   });
+
+  router.on('POST', '/api/strava-deauthorize', async (request) => {
+    const ct = request.headers.get('content-type') || '';
+    if (!ct.toLowerCase().includes('application/json')) {
+      return jsonResponse({ error: 'Unsupported content type.' }, 415);
+    }
+    const raw = await request.text();
+    if (raw.length > CONFIG.LIMITS.MAX_JSON_BYTES) {
+      return jsonResponse({ error: 'Request payload too large.' }, 413);
+    }
+    let body;
+    try {
+      body = JSON.parse(raw);
+    } catch {
+      return jsonResponse({ error: 'Invalid JSON body.' }, 400);
+    }
+    const token = typeof body?.access_token === 'string' ? body.access_token.trim() : '';
+    if (!token || token.length > 256) {
+      return jsonResponse({ error: 'Invalid token.' }, 400);
+    }
+    try {
+      await fetch('https://www.strava.com/oauth/deauthorize', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ access_token: token }),
+      });
+      return jsonResponse({ ok: true });
+    } catch {
+      return jsonResponse({ ok: false }, 502);
+    }
+  });
 }

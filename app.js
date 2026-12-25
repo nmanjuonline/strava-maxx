@@ -41,6 +41,7 @@ const state = {
   athlete: { name: 'Runner', avatar: null },
   avatarImg: null,
   runs: [],
+  stravaRunsByYear: null,
   year: 2026,
   durationSec: 15,
   bgMode: 'image',
@@ -205,18 +206,31 @@ document.getElementById('btn-connect').addEventListener('click', () => {
   location.href = `https://www.strava.com/oauth/authorize?client_id=${encodeURIComponent(state.clientId)}&response_type=code&redirect_uri=${redirect}&state=${oauthState}&approval_prompt=auto&scope=read,activity:read_all`;
 });
 
-document.getElementById('btn-disconnect').addEventListener('click', () => {
+async function deauthorizeStrava(token) {
+  if (!token) return;
   sessionStorage.removeItem('strava_token');
   state.token = '';
-  state.runs = [];
   updateAuthUI();
+  try {
+    await fetch('/api/strava-deauthorize', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ access_token: token }),
+    });
+  } catch {}
+}
+
+document.getElementById('btn-disconnect').addEventListener('click', () => {
+  deauthorizeStrava(state.token);
+  state.runs = [];
+  state.stravaRunsByYear = null;
   updateSummaryStrip();
   statusEl.textContent = 'Disconnected. Connect with Strava or load Demo runs.';
   renderFrame(0);
 });
 
 async function loadStravaRuns() {
-  setLoading(`Fetching ${state.year} runs from Strava…`);
+  setLoading('Fetching your Strava runs…');
   try {
     const headers = { Authorization: `Bearer ${state.token}` };
     const athlete = await fetch('https://www.strava.com/api/v3/athlete', { headers }).then((r) => {
@@ -229,12 +243,13 @@ async function loadStravaRuns() {
     };
     loadAvatarImage(state.athlete.avatar);
 
-    const after = Math.floor(Date.UTC(state.year, 0, 1) / 1000);
-    const before = Math.floor(Date.UTC(state.year + 1, 0, 1) / 1000);
+    // Fetch 2024-2026 in one pass so we can deauthorize immediately and free the app slot
+    const after = Math.floor(Date.UTC(2024, 0, 1) / 1000);
+    const before = Math.floor(Date.UTC(2027, 0, 1) / 1000);
     let page = 1;
     const all = [];
     while (true) {
-      setLoading(`Loading ${state.year} Strava activities… (Page ${page}, ${all.length} fetched)`);
+      setLoading(`Loading Strava activities… (Page ${page}, ${all.length} fetched)`);
       const batch = await fetch(
         `https://www.strava.com/api/v3/athlete/activities?after=${after}&before=${before}&per_page=200&page=${page}`,
         { headers }
@@ -245,23 +260,31 @@ async function loadStravaRuns() {
       page++;
     }
 
-    const runs = all
+    const byYear = { 2024: [], 2025: [], 2026: [] };
+    all
       .filter((a) => ['Run', 'TrailRun', 'VirtualRun'].includes(a.sport_type || a.type))
       .sort((a, b) => new Date(a.start_date_local) - new Date(b.start_date_local))
-      .map((a) => {
+      .forEach((a) => {
+        const yr = new Date(a.start_date_local).getFullYear();
+        if (!byYear[yr]) return;
         const pts = a.map?.summary_polyline ? normalizeRadial(decodePolyline(a.map.summary_polyline)) : [];
-        return {
+        byYear[yr].push({
           id: a.id,
           distKm: (a.distance || 0) / 1000,
           timeSec: a.moving_time || 0,
           elevM: a.total_elevation_gain || 0,
           segs: splitSegments(pts),
           pts,
-        };
+        });
       });
 
+    state.stravaRunsByYear = byYear;
+    const runs = byYear[state.year] || [];
     setLoading('');
     applyRuns(runs, `Loaded ${runs.length} Strava runs for ${state.year} (${state.athlete.name}).`);
+
+    // Auto-deauthorize immediately so this athlete doesn't occupy a Strava API slot
+    await deauthorizeStrava(state.token);
   } catch (err) {
     setLoading('');
     statusEl.textContent = err.message;
@@ -309,6 +332,7 @@ function applyRuns(runs, msg) {
 document.getElementById('btn-demo').addEventListener('click', () => {
   state.athlete = { name: 'Demo Runner', avatar: null };
   state.avatarImg = null;
+  state.stravaRunsByYear = null;
   const runs = Array.from({ length: 120 }, (_, i) => {
     const pts = [];
     const loops = 1 + (i % 3);
@@ -650,9 +674,16 @@ function bindSegmented(groupId, onSelect) {
 
 bindSegmented('seg-year', (val) => {
   state.year = Number(val);
-  if (state.token) loadStravaRuns();
-  else if (state.runs.length) renderStaticEnd();
-  else renderFrame(0);
+  if (state.stravaRunsByYear) {
+    const runs = state.stravaRunsByYear[state.year] || [];
+    applyRuns(runs, `Loaded ${runs.length} Strava runs for ${state.year} (${state.athlete.name}).`);
+  } else if (state.token) {
+    loadStravaRuns();
+  } else if (state.runs.length) {
+    renderStaticEnd();
+  } else {
+    renderFrame(0);
+  }
 });
 
 bindSegmented('seg-bg', (val) => {
