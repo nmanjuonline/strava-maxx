@@ -510,6 +510,13 @@ body {
   width: fit-content;
 }
 
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+
 .brand-link {
   text-decoration: none;
   color: inherit;
