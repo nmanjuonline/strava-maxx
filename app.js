@@ -437,10 +437,15 @@ function drawHeader() {
     ctx.fillText(state.athlete.name, xText, y0 + avSize / 2);
   }
 
+  const yCenter = y0 + avSize / 2;
+  ctx.textAlign = 'right';
   ctx.font = '700 22px "Space Grotesk", sans-serif';
   ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
-  ctx.textAlign = 'right';
-  ctx.fillText('ROUTE WRAP', W - 72, y0 + avSize / 2);
+  ctx.fillText('ROUTE WRAP', W - 72, yCenter - 12);
+
+  ctx.font = '500 18px "Space Grotesk", sans-serif';
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.62)';
+  ctx.fillText('@manju_narasimha', W - 72, yCenter + 13);
   ctx.restore();
 }
 
